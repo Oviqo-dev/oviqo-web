@@ -17,7 +17,7 @@ export default function About(){
                        <img  src="/1.png" alt="Profile" className="w-full h-full object-cover"/>
 
                         <div className="absolute bottom-0 left-0 w-full p-3">
-                        <h2 className="text-white text-xl font-bold"> Adl Alam</h2>
+                        <h2 className="text-white text-xl "> Adl Alam</h2>
                          <h2 className="text-white text-xl font-bold"> Co-Founder</h2>
                         </div>
                  </div>
@@ -26,7 +26,7 @@ export default function About(){
                        <img  src="/2.png" alt="Profile" className="w-full h-full object-cover"/>
 
                         <div className="absolute bottom-0 left-0 w-full p-3">
-                        <h2 className="text-white text-xl font-bold"> Ahad Alam</h2>
+                        <h2 className="text-white text-xl "> Ahad Alam</h2>
                          <h2 className="text-white text-xl font-bold"> Co-Founder</h2>
                         </div>
                  </div>
@@ -34,7 +34,7 @@ export default function About(){
                        <img  src="/3.png" alt="Profile" className="w-full h-full object-cover"/>
 
                         <div className="absolute bottom-0 left-0 w-full p-3">
-                        <h2 className="text-white text-xl font-bold">Saif Mirza</h2>
+                        <h2 className="text-white text-xl ">Saif Mirza</h2>
                          <h2 className="text-white text-xl font-bold">Ceo</h2>
                         </div>
                  </div>
