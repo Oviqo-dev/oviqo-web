@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -6,15 +5,12 @@ import Link from 'next/link';
 
 export default function FloatingHeader() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen,setMenuOpen] = useState<boolean>(false);
-  
-
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll(); // set correct state on mount / refresh mid-page
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -40,58 +36,64 @@ export default function FloatingHeader() {
         }
       `}</style>
 
-      <div className="sticky top-0 z-50 w-full pt-4 px-4 transition-all duration-300 pl-0 pr-0">
+      {/* Fixed-height wrapper: its size never changes, so no layout shift */}
+      <div className="sticky top-0 z-50 h-[84px] w-full px-4 pt-4 pl-0 pr-0">
         <header
-          className={`mx-auto transition-all duration-300 flex items-center justify-between ${
+          className={`relative mx-auto flex items-center justify-between border transition-all duration-300 ease-out ${
             scrolled
-              ? 'max-w-5xl bg-white/80 backdrop-blur-md border border-gray-200/80 rounded-full px-6 py-3 shadow-lg text-gray-900'
-              : 'max-w-7xl px-6 py-4 text-gray-700'
+              ? 'max-w-5xl rounded-[40px] border-gray-200/80 bg-white/80 px-6 py-3 shadow-lg backdrop-blur-md'
+              : 'max-w-7xl rounded-none border-transparent bg-white/0 px-6 py-4 shadow-none backdrop-blur-none'
           }`}
         >
-          <div className="flex-1 flex items-center justify-start mt-0.5">
-            <Link href="/" className="font-bold text-lg text-gray-900 hover:text-black">
+          <div className="flex flex-1 items-center justify-start">
+            <Link href="/" className="text-lg font-bold text-gray-900 hover:text-black">
               OVIQO
             </Link>
           </div>
 
-          <nav className="hidden lg:flex items-center space-x-8 text-sm font-medium">
-            <Link href="/" className="slide-link text-gray-700 hover:text-gray-900">Solutions</Link>
-            <Link href="/plans" className="slide-link text-gray-700 hover:text-gray-900">Plans</Link>
-            <Link href="/resource" className="slide-link text-gray-700 hover:text-gray-900">Resources</Link>
-            <Link href="/about" className="slide-link text-gray-700 hover:text-gray-900">About us</Link>
+          <nav className="hidden items-center space-x-8 text-sm font-medium text-gray-700 lg:flex">
+            <Link href="/" className="slide-link hover:text-gray-900">Solutions</Link>
+            <Link href="/plans" className="slide-link hover:text-gray-900">Plans</Link>
+            <Link href="/resource" className="slide-link hover:text-gray-900">Resources</Link>
+            <Link href="/about" className="slide-link hover:text-gray-900">About us</Link>
           </nav>
 
-          <div className="flex-1 flex items-center justify-end">
-
-            <button type="button" 
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden ml-4 px-4 text-black">
-                {menuOpen ? '✕' : '☰'}
+          <div className="flex flex-1 items-center justify-end">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              className="ml-4 px-4 text-black lg:hidden"
+            >
+              {menuOpen ? '✕' : '☰'}
             </button>
 
-
-           
             <Link
               href="/contact"
-              className="hidden lg:inline-flex px-5 py-2 text-sm font-semibold rounded-full shadow-sm text-white bg-[#9d96e9] hover:bg-[#8b84dd]"
+              className="hidden rounded-full bg-[#9d96e9] px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#8b84dd] lg:inline-flex"
             >
               Book a demo
             </Link>
-
-        
-         
           </div>
         </header>
-         {menuOpen && (
-              <nav className="lg:hidden flex flex-col gap-2 text-black border border-gray-200 rounded-2xl px-4 py-4 shadow-lg mx-4 mt-2 bg-white">
-                 <Link href="/">Solutions</Link>
-                 <Link href="/plans">Plans</Link>
-                 <Link href="/resource">Resources</Link>
-                 <Link href="/about">About us</Link>
-                 <Link href="/contact" className="mt-2 w-fit px-5 py-2 lg:text-sm font-semibold rounded-full shadow-sm text-white bg-[#9d96e9] hover:bg-[#8b84dd]">Book a demo</Link>
 
-              </nav>
-             )}
+        {/* Absolute so opening it doesn't change the wrapper's height */}
+        {menuOpen && (
+          <nav className="absolute left-4 right-4 top-[84px] flex flex-col gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-4 text-black shadow-lg lg:hidden">
+            <Link href="/" onClick={() => setMenuOpen(false)}>Solutions</Link>
+            <Link href="/plans" onClick={() => setMenuOpen(false)}>Plans</Link>
+            <Link href="/resource" onClick={() => setMenuOpen(false)}>Resources</Link>
+            <Link href="/about" onClick={() => setMenuOpen(false)}>About us</Link>
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 w-fit rounded-full bg-[#9d96e9] px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#8b84dd]"
+            >
+              Book a demo
+            </Link>
+          </nav>
+        )}
       </div>
     </>
   );
