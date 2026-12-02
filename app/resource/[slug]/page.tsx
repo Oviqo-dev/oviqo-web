@@ -8,8 +8,9 @@ import TableOfContents from "../../../components/tableOfContents";
 import { getPortableTextComponents } from "../../../components/portableTextComponents";
 import { extractHeadings } from "../../../lib/headings";
 import userProfile from "../../../public/memoji.png";
-
 import Image from "next/image";
+import NewsLetter from "../../../components/newsLetter";
+
 
 const POST_QUERY = `*[_type == "post" && slug.current == $slug][0]{
   ...,
@@ -175,22 +176,13 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
           <section className="max-w-7xl mx-auto pl-6 pr-6 pb-16">
             <div className="flex md:gap-12 mt-10">
               <aside className="flex-1 max-w-[35%]">
-                <div className="sticky top-24 flex-col gap-6 hidden md:block">
+                
+                <div className="sticky top-24 flex-col gap-6  hidden md:block">
+                  
                   <TableOfContents headings={headings} />
+                  <NewsLetter/>
 
-                  <div className="rounded-lg w-full bg-[#F7F7FF] p-10 sm:hidden md:block">
-                    <h2 className="font-semibold">Subscribe to the newsletter</h2>
-                    <p>Government tender news delivered straight to your inbox</p>
-                    <form className="rounded-lg w-full h-10 mt-5 bg-white text-gray-500 items-center flex justify-center mx-auto text-left">
-                      Enter your email
-                    </form>
-                    <button className="rounded-lg w-full h-10 mt-5 bg-black text-white">
-                      Subscribe
-                    </button>
-                    <p className="text-center mt-3 text-gray-500">
-                      No spam, we hate it too!
-                    </p>
-                  </div>
+                  
                 </div>
               </aside>
 
@@ -215,9 +207,37 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
 export default function PostPage(props: { params: Promise<{ slug: string }> }) {
   return (
     <main className="min-h-screen flex flex-col gap-4 text-black">
-      <Suspense fallback={<div className="animate-pulse p-6">Loading post...</div>}>
+      <Suspense fallback={<SkeletonLoading/>}>
         <PostContent params={props.params} />
       </Suspense>
     </main>
   );
+}
+
+export function SkeletonLoading() {
+  return (
+    <div>
+      <FloatingHeader />
+      <div className="flex-1 flex mx-auto flex-col w-full max-w-7xl justify-between px-7 py-10">
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 bg-[#EBEAFB] rounded w-1/4" />
+          <div className="h-64 bg-[#EBEAFB] rounded-lg" />
+
+          
+          <div className="hidden md:flex gap-6 mt-6">
+            <div className="h-64 w-[30%] bg-[#EBEAFB] rounded-lg" />
+            <div className="h-64 w-[70%] bg-[#EBEAFB] rounded-lg" />
+          </div>
+
+          
+          <div className="grid md:hidden gap-6 mt-6">
+            <div className="h-64 w-full bg-[#EBEAFB] rounded-lg" />
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  
 }
